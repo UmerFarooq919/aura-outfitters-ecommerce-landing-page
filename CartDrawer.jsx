@@ -22,4 +22,15 @@ export default function CartDrawer({ isOpen, onClose }) {
     }
   ]);
 
+  // Quantity update handler
+  const updateQty = (id, delta) => {
+    setCartItems((prev) =>
+      prev.map((item) =>
+        item.id === id
+          ? { ...item, quantity: Math.max(1, item.quantity + delta) }
+          : item
+      )
+    );
+  };
+
 }
