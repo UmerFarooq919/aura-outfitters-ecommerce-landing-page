@@ -32,5 +32,10 @@ export default function CartDrawer({ isOpen, onClose }) {
       )
     );
   };
+  // Remove item handler
+  const removeItem = (id) => {
+    setCartItems((prev) => prev.filter((item) => item.id !== id));
+  };
+  
 
 }
