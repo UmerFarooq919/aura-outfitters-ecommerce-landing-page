@@ -41,4 +41,12 @@ export default function CartDrawer({ isOpen, onClose }) {
 
   if (!isOpen) return null;
 
+  return (
+    <div className="fixed inset-0 z-50 overflow-hidden">
+      {/* Dark Backdrop Overlay */}
+      <div 
+        onClick={onClose} 
+        className="fixed inset-0 bg-neutral-950/50 backdrop-blur-xs transition-opacity"
+      />
+
 }
