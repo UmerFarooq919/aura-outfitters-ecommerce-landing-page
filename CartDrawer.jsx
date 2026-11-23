@@ -36,6 +36,9 @@ export default function CartDrawer({ isOpen, onClose }) {
   const removeItem = (id) => {
     setCartItems((prev) => prev.filter((item) => item.id !== id));
   };
-  
+  // Subtotal calculation
+  const subtotal = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
+
+  if (!isOpen) return null;
 
 }
