@@ -46,7 +46,13 @@ export default function CartDrawer({ isOpen, onClose }) {
       {/* Dark Backdrop Overlay */}
       <div 
         onClick={onClose} 
-        className="fixed inset-0 bg-neutral-950/50 backdrop-blur-xs transition-opacity"
-      />
-
+        className="fixed inset-0 bg-neutral-950/50 backdrop-blur-xs transition-opacity"/>
+      {/* Drawer Header */}
+          <div className="px-6 py-5 border-b border-neutral-200 flex items-center justify-between">
+            <div className="flex items-center gap-2.5">
+              <ShoppingBag className="w-5 h-5 text-neutral-900" />
+              <h2 className="text-base font-bold text-neutral-900">
+                Shopping Bag ({cartItems.reduce((sum, i) => sum + i.quantity, 0)})
+              </h2>
+            </div>
 }
