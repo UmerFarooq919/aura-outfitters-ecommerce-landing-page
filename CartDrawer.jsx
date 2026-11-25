@@ -55,4 +55,11 @@ export default function CartDrawer({ isOpen, onClose }) {
                 Shopping Bag ({cartItems.reduce((sum, i) => sum + i.quantity, 0)})
               </h2>
             </div>
+            <button 
+              onClick={onClose} 
+              className="p-2 text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 rounded-full transition"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
 }
