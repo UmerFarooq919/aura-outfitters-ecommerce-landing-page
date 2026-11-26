@@ -82,5 +82,15 @@ export default function CartDrawer({ isOpen, onClose }) {
                     src={item.image} 
                     alt={item.name} 
                     className="w-20 h-24 object-cover rounded-xl bg-neutral-100 shrink-0"/>
-                    
+                    {/* Item Details */}
+                  <div className="flex-1 flex flex-col justify-between">
+                    <div>
+                      <div className="flex justify-between items-start gap-2">
+                        <h3 className="text-sm font-bold text-neutral-900 leading-snug">
+                          {item.name}
+                        </h3>
+                        <button 
+                          onClick={() => removeItem(item.id)}
+                          className="text-neutral-400 hover:text-red-600 transition"
+                          aria-label="Remove item"></button>
 }
