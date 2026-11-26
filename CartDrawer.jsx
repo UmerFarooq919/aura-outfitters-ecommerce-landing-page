@@ -74,4 +74,13 @@ export default function CartDrawer({ isOpen, onClose }) {
                   Continue Shopping
                 </button>
               </div>
+              ) : (
+              cartItems.map((item) => (
+                <div key={item.id} className="flex gap-4 pb-6 border-b border-neutral-100">
+                  {/* Product Thumbnail */}
+                  <img 
+                    src={item.image} 
+                    alt={item.name} 
+                    className="w-20 h-24 object-cover rounded-xl bg-neutral-100 shrink-0"/>
+                    
 }
