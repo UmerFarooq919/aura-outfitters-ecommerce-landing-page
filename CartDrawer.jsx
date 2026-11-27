@@ -93,4 +93,7 @@ export default function CartDrawer({ isOpen, onClose }) {
                           onClick={() => removeItem(item.id)}
                           className="text-neutral-400 hover:text-red-600 transition"
                           aria-label="Remove item"></button>
+                          </div>
+                      <p className="text-xs text-neutral-500 mt-0.5">Size: {item.size}</p>
+                    </div>
 }
