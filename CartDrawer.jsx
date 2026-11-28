@@ -96,4 +96,24 @@ export default function CartDrawer({ isOpen, onClose }) {
                           </div>
                       <p className="text-xs text-neutral-500 mt-0.5">Size: {item.size}</p>
                     </div>
+                    <div className="flex items-center justify-between mt-3">
+                      {/* Quantity Controls */}
+                      <div className="flex items-center border border-neutral-200 rounded-lg">
+                        <button 
+                          onClick={() => updateQty(item.id, -1)}
+                          className="p-1.5 text-neutral-600 hover:text-neutral-900">
+                            <Plus className="w-3 h-3" />
+                        </button>
+                      </div>
+                      {/* Price */}
+                      <span className="text-sm font-extrabold text-neutral-900">
+                        ${(item.price * item.quantity).toFixed(2)}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+
 }
