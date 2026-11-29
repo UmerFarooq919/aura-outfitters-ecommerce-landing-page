@@ -115,5 +115,15 @@ export default function CartDrawer({ isOpen, onClose }) {
               ))
             )}
           </div>
+          {/* Drawer Footer (Subtotal & Checkout) */}
+          {cartItems.length > 0 && (
+            <div className="border-t border-neutral-200 px-6 py-6 bg-neutral-50 space-y-4">
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-neutral-500 font-medium">Subtotal</span>
+                <span className="text-lg font-extrabold text-neutral-900">${subtotal.toFixed(2)}</span>
+              </div>
+              <p className="text-[11px] text-neutral-400">
+                Shipping and taxes calculated at checkout.
+              </p>
 
 }
