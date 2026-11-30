@@ -131,5 +131,9 @@ export default function CartDrawer({ isOpen, onClose }) {
               </button>
             </div>
           )}
+          </div>
+      </div>
+    </div>
+  );  
 
 }
