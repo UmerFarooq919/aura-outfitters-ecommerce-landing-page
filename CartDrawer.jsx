@@ -125,5 +125,11 @@ export default function CartDrawer({ isOpen, onClose }) {
               <p className="text-[11px] text-neutral-400">
                 Shipping and taxes calculated at checkout.
               </p>
+              <button className="w-full bg-neutral-900 text-white font-semibold py-3.5 rounded-xl text-xs hover:bg-neutral-800 transition flex items-center justify-center gap-2 shadow-md">
+                Proceed to Checkout
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
 
 }
