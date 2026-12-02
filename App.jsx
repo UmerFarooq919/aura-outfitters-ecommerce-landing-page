@@ -12,7 +12,7 @@ function App() {
   return (
     <div className="min-h-screen bg-white font-sans text-neutral-900 selection:bg-neutral-900 selection:text-white">
       
-      {/* Navbar mein onCartClick pass karein */}
+    
       <Navbar cartCount={2} onCartClick={() => setIsCartOpen(true)} />
       
       <HeroBanner />
@@ -20,7 +20,7 @@ function App() {
       <CategorySpotlight />
       <Footer />
 
-      {/* Slide-over Cart Drawer */}
+     
       <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
 
     </div>
@@ -28,3 +28,4 @@ function App() {
 }
 
 export default App;
+<p>analyze</p>
