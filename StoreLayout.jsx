@@ -93,3 +93,4 @@ export default function StoreLayout() {
     </section>
   );
 }
+<p></p>
