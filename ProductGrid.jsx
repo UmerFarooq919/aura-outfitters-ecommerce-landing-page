@@ -137,3 +137,4 @@ export default function ProductGrid() {
     </div>
   );
 }
+<p></p>
