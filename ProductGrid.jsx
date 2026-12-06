@@ -137,4 +137,3 @@ export default function ProductGrid() {
     </div>
   );
 }
-<p>xx xzkx xkzxk xknzx xnzxnzx nx and asas asiha</p>
