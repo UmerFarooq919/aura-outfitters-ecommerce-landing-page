@@ -1,23 +1,51 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ShoppingBag, Search, User } from 'lucide-react';
 
 export default function Navbar({ cartCount = 2 }) {
+  const [activeHash, setActiveHash] = useState('#shop');
+
+  const navLinks = [
+    { label: 'Home', href: '#home' },
+    { label: 'Shop', href: '#shop' },
+    { label: 'Collections', href: '#collections' },
+    { label: 'About', href: '#about' },
+    { label: 'Journal', href: '#journal' },
+  ];
+
   return (
     <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-neutral-200/80 transition-all">
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
         
         {/* Brand Logo */}
-        <a href="#" className="text-2xl font-black tracking-widest uppercase text-neutral-900 hover:opacity-80 transition">
+        <a
+          href="#home"
+          onClick={() => setActiveHash('#home')}
+          className="text-2xl font-black tracking-widest uppercase text-neutral-900 hover:opacity-80 transition"
+        >
           AURA<span className="text-neutral-400 font-light ml-1">OUTFITTERS</span>
         </a>
+
         {/* Center Navigation Links */}
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-600">
-          <a href="#home" className="hover:text-neutral-900 transition">Home</a>
-          <a href="#shop" className="text-neutral-900 font-semibold border-b-2 border-neutral-900 pb-1">Shop</a>
-          <a href="#collections" className="hover:text-neutral-900 transition">Collections</a>
-          <a href="#about" className="hover:text-neutral-900 transition">About</a>
-          <a href="#journal" className="hover:text-neutral-900 transition">Journal</a>
+          {navLinks.map((link) => {
+            const isActive = activeHash === link.href;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setActiveHash(link.href)}
+                className={
+                  isActive
+                    ? 'text-neutral-900 font-semibold border-b-2 border-neutral-900 pb-1 transition'
+                    : 'hover:text-neutral-900 transition'
+                }
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
+
         {/* Right Icons / Actions */}
         <div className="flex items-center gap-4">
           <button className="p-2 text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100 rounded-full transition" aria-label="Search">
@@ -42,4 +70,3 @@ export default function Navbar({ cartCount = 2 }) {
     </header>
   );
 }
-
