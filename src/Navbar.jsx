@@ -5,21 +5,25 @@ export default function Navbar({ cartCount = 2 }) {
   const [activeHash, setActiveHash] = useState('#shop');
 
   const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'Shop', href: '#shop' },
-  { label: 'Collections', href: '#collections' },
-  { label: 'About', href: '#footer' },
-  { label: 'Journal', href: '#footer' },
-];
+    { label: 'Home', href: '#home' },
+    { label: 'Shop', href: '#shop' },
+    { label: 'Collections', href: '#collections' },
+    { label: 'About', href: '#footer' },
+    { label: 'Journal', href: '#footer' },
+  ];
 
   return (
     <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-neutral-200/80 transition-all">
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-        
+
         {/* Brand Logo */}
         <a
           href="#home"
-          onClick={() => setActiveHash('#home')}
+          onClick={(e) => {
+            e.preventDefault();
+            setActiveHash('#home');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
           className="text-2xl font-black tracking-widest uppercase text-neutral-900 hover:opacity-80 transition"
         >
           AURA<span className="text-neutral-400 font-light ml-1">OUTFITTERS</span>
@@ -51,7 +55,7 @@ export default function Navbar({ cartCount = 2 }) {
           <button className="p-2 text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100 rounded-full transition" aria-label="Search">
             <Search className="w-5 h-5" />
           </button>
-          
+
           <button className="p-2 text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100 rounded-full transition" aria-label="Account">
             <User className="w-5 h-5" />
           </button>
