@@ -5,12 +5,12 @@ export default function Navbar({ cartCount = 2 }) {
   const [activeHash, setActiveHash] = useState('#shop');
 
   const navLinks = [
-    { label: 'Home', href: '#home' },
-    { label: 'Shop', href: '#shop' },
-    { label: 'Collections', href: '#collections' },
-    { label: 'About', href: '#about' },
-    { label: 'Journal', href: '#journal' },
-  ];
+  { label: 'Home', href: '#home' },
+  { label: 'Shop', href: '#shop' },
+  { label: 'Collections', href: '#collections' },
+  { label: 'About', href: '#footer' },
+  { label: 'Journal', href: '#footer' },
+];
 
   return (
     <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-neutral-200/80 transition-all">
