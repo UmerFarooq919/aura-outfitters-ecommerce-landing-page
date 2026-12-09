@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 
 export default function CategorySpotlight() {
   return (
-    <section className="bg-neutral-50 py-12">
+    <section id="collections" className="bg-neutral-50 py-12 scroll-mt-20">
       <div className="max-w-7xl mx-auto px-6">
         
         {/* Section Header */}
