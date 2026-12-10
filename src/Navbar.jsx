@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ShoppingBag, Search, User } from 'lucide-react';
 
 export default function Navbar({ cartCount = 2 }) {
-  const [activeHash, setActiveHash] = useState('#shop');
+  const [activeLabel, setActiveLabel] = useState('Home');
 
   const navLinks = [
     { label: 'Home', href: '#home' },
