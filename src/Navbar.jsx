@@ -30,31 +30,31 @@ export default function Navbar({ cartCount = 2 }) {
         </a>
 
         {/* Center Navigation Links */}
-       <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-600">
-  {navLinks.map((link) => {
-    const isActive = activeHash === link.href;
-    return (
-      <a
-        key={link.label}
-        href={link.href}
-        onClick={(e) => {
-          setActiveHash(link.href);
-          if (link.href === '#home') {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        }}
-        className={
-          isActive
-            ? 'text-neutral-900 font-semibold border-b-2 border-neutral-900 pb-1 transition'
-            : 'hover:text-neutral-900 transition'
-        }
-      >
-        {link.label}
-      </a>
-    );
-  })}
-</nav>
+        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-600">
+          {navLinks.map((link) => {
+            const isActive = activeLabel === link.label;
+            return (
+              <a
+                key={link.label}
+                href={link.href}
+                onClick={(e) => {
+                  setActiveLabel(link.label);
+                  if (link.href === '#home') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
+                }}
+                className={
+                  isActive
+                    ? 'text-neutral-900 font-semibold border-b-2 border-neutral-900 pb-1 transition'
+                    : 'hover:text-neutral-900 transition'
+                }
+              >
+                {link.label}
+              </a>
+            );
+          })}
+        </nav>
 
         {/* Right Icons / Actions */}
         <div className="flex items-center gap-4">
