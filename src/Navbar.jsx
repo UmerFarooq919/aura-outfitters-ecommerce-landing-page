@@ -21,7 +21,7 @@ export default function Navbar({ cartCount = 2 }) {
           href="#home"
           onClick={(e) => {
             e.preventDefault();
-            setActiveHash('#home');
+            setActiveLabel('#home');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
           className="text-2xl font-black tracking-widest uppercase text-neutral-900 hover:opacity-80 transition"
