@@ -66,30 +66,32 @@ export default function StoreLayout() {
       : SAMPLE_PRODUCTS.filter((item) => item.category === selectedCategory);
 
   return (
-    <section id="shop" className="bg-neutral-50 py-12 scroll-mt-20">
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Main Grid: Left Sidebar (1/4 width) + Right Main Area (3/4 width) */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-          {/* ================= LEFT SIDEBAR ================= */}
-          <aside className="lg:col-span-1 space-y-8">
+    <section id="shop" className="bg-neutral-50 py-8 md:py-12 scroll-mt-16 md:scroll-mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8">
+          
+          {/* ================= LEFT SIDEBAR (Desktop) / HORIZONTAL PILLS (Mobile) ================= */}
+          <aside className="lg:col-span-1 space-y-6 lg:space-y-8">
             
             {/* Categories Menu */}
-            <div className="bg-white p-6 rounded-2xl border border-neutral-200/80 shadow-sm">
-              <div className="flex items-center justify-between pb-4 mb-4 border-b border-neutral-100">
+            <div className="bg-white p-4 sm:p-6 rounded-2xl border border-neutral-200/80 shadow-sm">
+              <div className="flex items-center justify-between pb-3 mb-3 lg:pb-4 lg:mb-4 border-b border-neutral-100">
                 <h3 className="font-bold text-neutral-900 uppercase text-xs tracking-wider flex items-center gap-2">
                   <SlidersHorizontal className="w-4 h-4 text-neutral-500" />
                   Categories
                 </h3>
               </div>
-              <ul className="space-y-1.5">
+
+              {/* Mobile & Tablet: Horizontal Scroll Pills | Desktop (lg+): Vertical List */}
+              <ul className="flex lg:flex-col gap-2 lg:gap-1.5 overflow-x-auto pb-1 lg:pb-0">
                 {categories.map((cat) => (
-                  <li key={cat.name}>
+                  <li key={cat.name} className="shrink-0 lg:shrink">
                     <button
                       onClick={() => setSelectedCategory(cat.name)}
-                      className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-all ${
+                      className={`w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-full lg:rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${
                         selectedCategory === cat.name
                           ? 'bg-neutral-900 text-white shadow-sm'
-                          : 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900'
+                          : 'bg-neutral-100 lg:bg-transparent text-neutral-600 hover:bg-neutral-200/70 lg:hover:bg-neutral-100 hover:text-neutral-900'
                       }`}
                     >
                       <span>{cat.name}</span>
@@ -102,8 +104,8 @@ export default function StoreLayout() {
               </ul>
             </div>
 
-            {/* Secondary Left Promo Card (VELORA Style) */}
-            <div className="relative overflow-hidden rounded-2xl bg-neutral-900 text-white p-6 min-h-[320px] flex flex-col justify-end shadow-md">
+            {/* Promo Card (Sirf Desktop Sidebar par dikhega taake mobile par products foran nazar aayein) */}
+            <div className="hidden lg:flex relative overflow-hidden rounded-2xl bg-neutral-900 text-white p-6 min-h-[320px] flex-col justify-end shadow-md">
               <img
                 src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop"
                 alt="Timeless Style Promo"
@@ -134,23 +136,23 @@ export default function StoreLayout() {
 
           {/* ================= RIGHT MAIN AREA ================= */}
           <main className="lg:col-span-3">
-            <div className="bg-white p-6 sm:p-8 rounded-2xl border border-neutral-200/80 shadow-sm">
-              <div className="flex items-center justify-between pb-6 mb-6 border-b border-neutral-100">
+            <div className="bg-white p-4 sm:p-6 md:p-8 rounded-2xl border border-neutral-200/80 shadow-sm">
+              <div className="flex items-center justify-between pb-4 sm:pb-6 mb-4 sm:mb-6 border-b border-neutral-100">
                 <div>
-                  <p className="text-xs uppercase tracking-wider text-neutral-400 font-semibold">
+                  <p className="text-[11px] sm:text-xs uppercase tracking-wider text-neutral-400 font-semibold">
                     Storefront
                   </p>
-                  <h2 className="text-xl font-bold text-neutral-900 mt-0.5">
+                  <h2 className="text-lg sm:text-xl font-bold text-neutral-900 mt-0.5">
                     {selectedCategory}
                   </h2>
                 </div>
                 <span className="text-xs text-neutral-500">
-                  Showing {filteredProducts.length} items
+                  {filteredProducts.length} items
                 </span>
               </div>
 
               {filteredProducts.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
                   {filteredProducts.map((product) => (
                     <div
                       key={product.id}
@@ -163,12 +165,12 @@ export default function StoreLayout() {
                           className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
                         />
                       </div>
-                      <div className="p-4 flex items-center justify-between gap-3 bg-white">
-                        <div>
+                      <div className="p-3.5 sm:p-4 flex items-center justify-between gap-3 bg-white">
+                        <div className="min-w-0">
                           <p className="text-[11px] uppercase tracking-wider text-neutral-400">
                             {product.category}
                           </p>
-                          <h3 className="text-sm font-semibold text-neutral-900 mt-0.5">
+                          <h3 className="text-sm font-semibold text-neutral-900 mt-0.5 truncate">
                             {product.name}
                           </h3>
                           <p className="text-sm font-bold text-neutral-800 mt-1">
@@ -187,7 +189,7 @@ export default function StoreLayout() {
                   ))}
                 </div>
               ) : (
-                <div className="py-16 text-center text-sm text-neutral-500">
+                <div className="py-12 sm:py-16 text-center text-sm text-neutral-500">
                   No items found in {selectedCategory}.
                 </div>
               )}
