@@ -14,7 +14,7 @@ export default function HeroBanner() {
               alt="Aura Outfitters Premium Collection" 
               className="w-full h-full object-cover object-center opacity-90"
             />
-            {/* Soft Gradient Overlay (Mobile par thora dark taake white text saaf parha jaye) */}
+            {/* Soft Gradient Overlay */}
             <div className="absolute inset-0 bg-gradient-to-r from-neutral-950/80 via-neutral-900/55 to-neutral-900/20"></div>
           </div>
 

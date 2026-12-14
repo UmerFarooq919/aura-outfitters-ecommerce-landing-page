@@ -51,7 +51,7 @@ export default function CartDrawer({ isOpen, onClose }) {
         className="fixed inset-0 bg-neutral-950/50 backdrop-blur-xs transition-opacity"
       />
 
-      {/* Slide-over Panel (Yeh 2 divs miss ho gaye thay) */}
+      {/* Slide-over Panel */}
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
         <div className="w-screen max-w-md bg-white shadow-2xl flex flex-col justify-between">
           

@@ -99,7 +99,7 @@ export default function Navbar({ cartCount = 2, searchQuery = '', onSearchChange
           </a>
         </div>
 
-        {/* Center Area (Desktop Only): Normal mein Nav Links, Search Open mein Search Bar */}
+        {/* Center Area (Desktop Only) */}
         {!isSearchOpen ? (
           <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-600">
             {renderNavLinks(false)}
@@ -178,7 +178,7 @@ export default function Navbar({ cartCount = 2, searchQuery = '', onSearchChange
 
       </div>
 
-      {/* Mobile Search Bar (Choti screens par full-width neeche khulega) */}
+      {/* Mobile Search Bar */}
       {isSearchOpen && (
         <div className="md:hidden border-t border-neutral-200/80 bg-white px-4 py-2.5">
           <form
@@ -206,7 +206,7 @@ export default function Navbar({ cartCount = 2, searchQuery = '', onSearchChange
         </div>
       )}
 
-      {/* Desktop Bottom Nav Row (Sirf jab Search open ho) */}
+      {/* Desktop Bottom Nav Row */}
       {isSearchOpen && (
         <div className="hidden md:block border-t border-neutral-200/80 bg-white/95 backdrop-blur-md">
           <nav className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-center gap-8 text-sm font-medium text-neutral-600">

@@ -70,7 +70,7 @@ export default function StoreLayout() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8">
           
-          {/* ================= LEFT SIDEBAR (Desktop) / HORIZONTAL PILLS (Mobile) ================= */}
+          {/* LEFT SIDEBAR (Desktop) / HORIZONTAL PILLS (Mobile) */}
           <aside className="lg:col-span-1 space-y-6 lg:space-y-8">
             
             {/* Categories Menu */}
@@ -104,7 +104,7 @@ export default function StoreLayout() {
               </ul>
             </div>
 
-            {/* Promo Card (Sirf Desktop Sidebar par dikhega taake mobile par products foran nazar aayein) */}
+            {/* Promo Card */}
             <div className="hidden lg:flex relative overflow-hidden rounded-2xl bg-neutral-900 text-white p-6 min-h-[320px] flex-col justify-end shadow-md">
               <img
                 src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop"
@@ -134,7 +134,7 @@ export default function StoreLayout() {
 
           </aside>
 
-          {/* ================= RIGHT MAIN AREA ================= */}
+          {/*RIGHT MAIN AREA */}
           <main className="lg:col-span-3">
             <div className="bg-white p-4 sm:p-6 md:p-8 rounded-2xl border border-neutral-200/80 shadow-sm">
               <div className="flex items-center justify-between pb-4 sm:pb-6 mb-4 sm:mb-6 border-b border-neutral-100">
